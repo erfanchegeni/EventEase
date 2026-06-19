@@ -1,0 +1,22 @@
+@* Components/EventCard.razor *@
+@namespace EventEase.Components
+@using EventEase.Models
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title text-primary">@Event.Name</h5>
+        <h6 class="card-subtitle mb-2 text-muted">
+            <i class="bi bi-calendar-event"></i> @Event.Date.ToShortDateString()
+        </h6>
+        <p class="card-text">
+            <i class="bi bi-geo-alt"></i> @Event.Location
+        </p>
+        <p class="card-text">@Event.Description</p>
+        <a href="/event/@Event.Id" class="btn btn-outline-primary btn-sm">View Details</a>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Event Event { get; set; }
+}

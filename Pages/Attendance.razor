@@ -1,0 +1,52 @@
+@page "/attendance"
+@using EventEase.Services
+@inject IEventService EventService
+
+<h2>📊 Attendance Tracker</h2>
+
+@if (attendances != null && attendances.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Event</th>
+                    <th>Attendees</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in attendances)
+                {
+                    <tr>
+                        <td><strong>@item.EventName</strong></td>
+                        <td>
+                            @if (item.Attendees.Any())
+                            {
+                                @string.Join(", ", item.Attendees)
+                            }
+                            else
+                            {
+                                <span class="text-muted">No attendees</span>
+                            }
+                        </td>
+                        <td><span class="badge bg-primary">@item.Attendees.Count</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">No attendance data available.</div>
+}
+
+@code {
+    private List<AttendanceData>? attendances;
+
+    protected override async Task OnInitializedAsync()
+    {
+        attendances = await EventService.GetAttendanceAsync();
+    }
+}

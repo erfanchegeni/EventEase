@@ -1,0 +1,33 @@
+﻿@page "/"
+@using EventEase.Models
+@using EventEase.Services
+@inject IEventService EventService
+
+<h1 class="mb-4">📅 Upcoming Events</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @if (events != null && events.Any())
+    {
+        @foreach (var ev in events)
+        {
+            <div class="col" @key="ev.Id">
+                <EventCard Event="ev" />
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info">No events available at the moment.</div>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Event> events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await EventService.GetEventsAsync();
+    }
+}

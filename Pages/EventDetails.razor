@@ -1,0 +1,38 @@
+@page "/event/{id}"
+@using EventEase.Models
+@using EventEase.Services
+
+@inject IEventService EventService
+@inject NavigationManager Navigation
+
+<h2 class="mb-3">📌 Event Details</h2>
+
+@if (eventItem != null)
+{
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">@eventItem.Name</h3>
+            <p><strong>Date:</strong> @eventItem.Date.ToShortDateString()</p>
+            <p><strong>Location:</strong> @eventItem.Location</p>
+            <p><strong>Description:</strong> @eventItem.Description</p>
+            <a href="/" class="btn btn-secondary">← Back to List</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Event not found.</div>
+    <a href="/" class="btn btn-secondary">← Back to List</a>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Event? eventItem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        eventItem = await EventService.GetEventByIdAsync(Id);
+    }
+}

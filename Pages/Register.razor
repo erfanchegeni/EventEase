@@ -1,0 +1,58 @@
+@page "/register"
+@using EventEase.Models
+@using EventEase.Services
+
+@inject IEventService EventService
+@inject NavigationManager Navigation
+
+<h2>📝 Event Registration</h2>
+
+<EditForm Model="@registration" OnValidSubmit="@HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="alert alert-danger" />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-3">
+                <label>Full Name</label>
+                <InputText @bind-Value="registration.FullName" class="form-control" />
+            </div>
+            <div class="form-group mb-3">
+                <label>Email</label>
+                <InputText @bind-Value="registration.Email" class="form-control" type="email" />
+            </div>
+            <div class="form-group mb-3">
+                <label>Phone Number</label>
+                <InputText @bind-Value="registration.PhoneNumber" class="form-control" />
+            </div>
+            <div class="form-group mb-3">
+                <label>Select Event</label>
+                <InputSelect @bind-Value="registration.SelectedEventId" class="form-select">
+                    <option value="">-- Select an event --</option>
+                    @foreach (var ev in events)
+                    {
+                        <option value="@ev.Id">@ev.Name - @ev.Location</option>
+                    }
+                </InputSelect>
+            </div>
+            <button type="submit" class="btn btn-success">Register</button>
+            <a href="/" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    private RegistrationModel registration = new();
+    private List<Event> events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await EventService.GetEventsAsync();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        await EventService.RegisterAsync(registration);
+        Navigation.NavigateTo("/registration-success");
+    }
+}
